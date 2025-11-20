@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPERTECH LLC | Industrial & Commercial HVAC Solutions</title>
+    <meta name="description" content="Líderes en ejecución HVAC comercial e industrial en USA. Integridad, precisión técnica y alcance multi-estatal.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Montserrat (Headers) & Open Sans (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CONFIGURACIÓN DE COLORES BASADA EN EL LOGO OPT */
+        :root {
+            --color-black: #0f0f0f;      /* Negro corporativo (Letras OPT) */
+            --color-red: #dc2626;        /* Rojo Intenso (Círculo/OPERTECH) */
+            --color-blue: #2563eb;       /* Azul Vibrante (Cuadrado/LLC HVAC) */
+            --color-gray: #f3f4f6;       /* Fondo claro limpio */
+            --color-dark-gray: #1f2937;  /* Gris oscuro para contrastes */
+        }
+
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Tipografía */
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+        body { font-family: 'Open Sans', sans-serif; }
+
+        /* Utilidades */
+        .lang-hidden { display: none; }
+        
+        /* --- ESTILOS DE LA GALERÍA (Efecto Rojo/Azul) --- */
+        .project-card {
+            background-color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5e7eb;
+            transition: all 0.4s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--color-blue);
+        }
+        /* Línea superior degradada al hacer hover */
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--color-red) 50%, var(--color-blue) 50%);
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        .project-card i {
+            font-size: 2.5rem;
+            color: #9ca3af;
+            transition: 0.3s;
+        }
+        .project-card:hover i {
+            color: var(--color-black);
+            transform: scale(1.1);
+        }
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(15, 15, 15, 0.95), transparent);
+            padding: 1.5rem;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        /* --- ESTILOS DEL MAPA INTERACTIVO --- */
+        .state-btn {
+            transition: all 0.3s;
+        }
+        .state-btn.active {
+            background-color: var(--color-black);
+            color: white;
+            border-left: 4px solid var(--color-red); /* Rojo highlight */
+            padding-left: 1.5rem; /* Pequeño desplazamiento */
+        }
+        .state-btn.active h4 { color: #ffffff; }
+        .state-btn.active i { color: var(--color-blue); }
+
+        /* --- HERO BACKGROUND --- */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(30, 30, 30, 0.85) 100%);
+        }
+        
+        /* Animación lenta para el icono del ventilador */
+        .animate-spin-slow {
+            animation: spin 12s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-slate-700 bg-white antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-white fixed w-full z-50 shadow-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                
+                <!-- LOGO CONSTRUIDO CON CSS (Estilo OPT) -->
+                <div class="flex items-center gap-3">
+                    <!-- Gráfico OPT -->
+                    <div class="hidden sm:flex items-baseline font-montserrat font-black text-4xl tracking-tighter leading-none select-none">
+                        <!-- O con punto rojo -->
+                        <span class="text-black relative">
+                            O
+                            <span class="absolute inset-0 flex items-center justify-center">
+                                <span class="w-3 h-3 bg-red-600 rounded-full translate-y-[1px]"></span>
+                            </span>
+                        </span>
+                        <!-- P con detalle azul -->
+                        <span class="text-black relative">
+                            P
+                            <span class="absolute right-[0.15em] top-[0.35em] w-[0.15em] h-[0.25em] bg-blue-600 rounded-sm"></span>
+                        </span>
+                        <!-- T Sólida -->
+                        <span class="text-black">T</span>
+                    </div>
+                    
+                    <!-- Texto de Marca -->
+                    <div class="flex flex-col justify-center ml-2">
+                        <span class="font-montserrat text-xl font-bold tracking-tight text-red-600 leading-none">OPERTECH</span>
+                        <span class="block text-xs font-bold text-blue-600 tracking-wider leading-none mt-1">LLC HVAC</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex space-x-8 items-center">
+                    <a href="#home" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-es">Inicio</a>
+                    <a href="#home" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-en lang-hidden">Home</a>
+
+                    <a href="#about" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-es">Nosotros</a>
+                    <a href="#about" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-en lang-hidden">About</a>
+
+                    <a href="#projects" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-es">Proyectos</a>
+                    <a href="#projects" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-en lang-hidden">Projects</a>
+
+                    <a href="#map" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-es">Cobertura</a>
+                    <a href="#map" class="text-sm font-bold text-slate-700 hover:text-red-600 transition uppercase tracking-wide lang-en lang-hidden">Coverage</a>
+
+                    <!-- Botón de Acción -->
+                    <a href="#contact" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 rounded-sm font-bold transition duration-300 border-b-4 border-red-600 hover:border-blue-600 text-xs uppercase tracking-wider shadow-lg lang-es">
+                        Solicitar Propuesta
+                    </a>
+                    <a href="#contact" class="bg-black hover:bg-gray-800 text-white px-5 py-2.5 rounded-sm font-bold transition duration-300 border-b-4 border-red-600 hover:border-blue-600 text-xs uppercase tracking-wider shadow-lg lang-en lang-hidden">
+                        Request Quote
+                    </a>
+                    
+                    <!-- Banderas / Idioma -->
+                    <div class="flex items-center border-l-2 border-slate-100 pl-4 ml-2 gap-3">
+                        <button onclick="switchLanguage('es')" class="hover:scale-110 transition opacity-70 hover:opacity-100 grayscale hover:grayscale-0" title="Español">
+                            <span class="text-xl">🇪🇸</span>
+                        </button>
+                        <button onclick="switchLanguage('en')" class="hover:scale-110 transition opacity-70 hover:opacity-100 grayscale hover:grayscale-0" title="English">
+                            <span class="text-xl">🇺🇸</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Toggle -->
+                <div class="lg:hidden flex items-center gap-4">
+                    <button onclick="switchLanguage('es')">🇪🇸</button>
+                    <button onclick="switchLanguage('en')">🇺🇸</button>
+                    <button onclick="toggleMobileMenu()" class="text-2xl text-black"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-200 shadow-xl absolute w-full left-0">
+            <div class="px-4 pt-4 pb-6 space-y-2">
+                <a href="#home" class="block py-3 text-slate-800 font-bold border-b border-gray-100 hover:text-red-600">Home</a>
+                <a href="#about" class="block py-3 text-slate-800 font-bold border-b border-gray-100 hover:text-red-600">About</a>
+                <a href="#projects" class="block py-3 text-slate-800 font-bold border-b border-gray-100 hover:text-red-600">Projects</a>
+                <a href="#contact" class="block py-3 text-red-600 font-black uppercase">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center bg-black">
+        <!-- Background Image Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <!-- Imagen de fondo de construcción/HVAC -->
+            <div class="w-full h-full opacity-40 bg-[url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center"></div>
+            <!-- Gradiente oscuro superpuesto -->
+            <div class="absolute inset-0 hero-bg"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <!-- Tagline con colores del logo -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+                        <span class="lang-es">Precisión & Potencia</span>
+                        <span class="lang-en lang-hidden">Precision & Power</span>
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6 lang-es">
+                        Ingeniería HVAC <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-white to-blue-500">Sin Límites.</span>
+                    </h1>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6 lang-en lang-hidden">
+                        HVAC Engineering <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-white to-blue-500">No Limits.</span>
+                    </h1>
+
+                    <p class="text-lg text-gray-300 mb-8 max-w-lg leading-relaxed border-l-4 border-blue-600 pl-6 lang-es">
+                        Más de 25,000 unidades instaladas. La solidez del acero, la precisión de la ingeniería y la integridad de nuestros valores.
+                    </p>
+                    <p class="text-lg text-gray-300 mb-8 max-w-lg leading-relaxed border-l-4 border-blue-600 pl-6 lang-en lang-hidden">
+                        Over 25,000 units installed. The solidity of steel, the precision of engineering, and the integrity of our values.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#projects" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-sm font-bold transition text-center shadow-lg shadow-red-900/30 uppercase tracking-wider lang-es">
+                            Ver Proyectos
+                        </a>
+                        <a href="#projects" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-sm font-bold transition text-center shadow-lg shadow-red-900/30 uppercase tracking-wider lang-en lang-hidden">
+                            View Projects
+                        </a>
+                        
+                        <a href="#contact" class="bg-transparent border border-white/30 hover:bg-white hover:text-black text-white px-8 py-4 rounded-sm font-bold transition text-center uppercase tracking-wider lang-es">
+                            Contactar
+                        </a>
+                        <a href="#contact" class="bg-transparent border border-white/30 hover:bg-white hover:text-black text-white px-8 py-4 rounded-sm font-bold transition text-center uppercase tracking-wider lang-en lang-hidden">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Gráfico Abstracto OPT Style -->
+                <div class="hidden md:block relative">
+                     <div class="relative z-10 bg-zinc-900 p-2 rounded-xl shadow-2xl border border-zinc-800 transform rotate-1 hover:rotate-0 transition duration-700 group">
+                        <div class="aspect-video bg-black rounded-lg flex items-center justify-center overflow-hidden relative">
+                            <!-- Elementos decorativos simulando luces -->
+                            <div class="absolute top-0 right-0 w-48 h-48 bg-blue-600 opacity-10 blur-3xl rounded-full group-hover:opacity-20 transition duration-700"></div>
+                            <div class="absolute bottom-0 left-0 w-48 h-48 bg-red-600 opacity-10 blur-3xl rounded-full group-hover:opacity-20 transition duration-700"></div>
+                            
+                            <div class="text-center relative z-10">
+                                <i class="fas fa-fan text-7xl text-white mb-6 animate-spin-slow opacity-90"></i>
+                                <h3 class="text-white font-montserrat font-bold text-3xl mb-2 tracking-widest">OPERTECH</h3>
+                                <div class="flex justify-center gap-3 text-xs font-bold tracking-[0.3em]">
+                                    <span class="text-red-600">HEATING</span>
+                                    <span class="text-gray-600">///</span>
+                                    <span class="text-blue-600">COOLING</span>
+                                </div>
+                            </div>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Bar - Black/Red/Blue Theme -->
+    <section class="bg-black text-white py-0 relative z-20 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-zinc-800">
+                <div class="p-8 text-center group hover:bg-zinc-900 transition cursor-default">
+                    <div class="text-4xl font-black mb-1 text-white group-hover:text-red-600 transition duration-300">100+</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-es">Años Experiencia</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-en lang-hidden">Years Experience</div>
+                </div>
+                <div class="p-8 text-center group hover:bg-zinc-900 transition cursor-default">
+                    <div class="text-4xl font-black mb-1 text-white group-hover:text-blue-600 transition duration-300">25k+</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-es">Unidades Instaladas</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-en lang-hidden">Units Installed</div>
+                </div>
+                <div class="p-8 text-center group hover:bg-zinc-900 transition cursor-default">
+                    <div class="text-4xl font-black mb-1 text-white group-hover:text-red-600 transition duration-300">5</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-es">Estados</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-en lang-hidden">States</div>
+                </div>
+                <div class="p-8 text-center group hover:bg-zinc-900 transition cursor-default">
+                    <div class="text-4xl font-black mb-1 text-white group-hover:text-blue-600 transition duration-300">100%</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-es">Cumplimiento IMC</div>
+                    <div class="text-xs uppercase tracking-widest opacity-60 lang-en lang-hidden">IMC Compliance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-black mb-4 uppercase tracking-tight lang-es">Excelencia Técnica</h2>
+                <h2 class="text-3xl md:text-4xl font-black text-black mb-4 uppercase tracking-tight lang-en lang-hidden">Technical Excellence</h2>
+                
+                <!-- Divisor de doble color -->
+                <div class="flex justify-center gap-1 mb-8">
+                    <div class="w-12 h-1.5 bg-red-600 rounded-l-sm"></div>
+                    <div class="w-12 h-1.5 bg-blue-600 rounded-r-sm"></div>
+                </div>
+
+                <p class="text-lg text-slate-600 leading-relaxed lang-es">
+                    OPERTECH LLC combina la potencia de una ejecución masiva con la precisión del diseño ingenieril. Operamos bajo un estándar ético inquebrantable, sirviendo como socios estratégicos en proyectos de alto volumen.
+                </p>
+                <p class="text-lg text-slate-600 leading-relaxed lang-en lang-hidden">
+                    OPERTECH LLC combines the power of massive execution with the precision of engineering design. We operate under an unwavering ethical standard, serving as strategic partners in high-volume projects.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-8 rounded shadow-md border-t-4 border-red-600 hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-red-600 transition duration-300">
+                        <i class="fas fa-users text-3xl text-red-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-black lang-es">Equipo de Élite</h3>
+                    <h3 class="text-xl font-bold mb-3 text-black lang-en lang-hidden">Elite Team</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed lang-es">
+                        +12 Técnicos internos especializados y red de subcontratistas bajo supervisión. Respuesta inmediata en commissioning y troubleshooting.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed lang-en lang-hidden">
+                        +12 Specialized in-house technicians and subcontractor network under supervision. Immediate response in commissioning and troubleshooting.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-8 rounded shadow-md border-t-4 border-blue-600 hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-blue-600 transition duration-300">
+                        <i class="fas fa-drafting-compass text-3xl text-blue-600 group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-black lang-es">Ingeniería & Diseño</h3>
+                    <h3 class="text-xl font-bold mb-3 text-black lang-en lang-hidden">Engineering & Design</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed lang-es">
+                        Rediseño de planos, clash detection, RFIs y Submittals técnicos. No solo instalamos, optimizamos la ingeniería del proyecto.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed lang-en lang-hidden">
+                        Plan redesign, clash detection, RFIs, and technical Submittals. We don't just install, we optimize the project engineering.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-8 rounded shadow-md border-t-4 border-black hover:-translate-y-2 transition duration-300 group">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6 group-hover:bg-black transition duration-300">
+                        <i class="fas fa-bible text-3xl text-black group-hover:text-white transition"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-black lang-es">Valores Eternos</h3>
+                    <h3 class="text-xl font-bold mb-3 text-black lang-en lang-hidden">Eternal Values</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed lang-es">
+                        Administramos cada proyecto con integridad absoluta, sabiendo que somos mayordomos de los recursos de nuestros clientes.
+                    </p>
+                    <p class="text-slate-600 text-sm leading-relaxed lang-en lang-hidden">
+                        We manage every project with absolute integrity, knowing that we are stewards of our clients' resources.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map Section -->
+    <section id="map" class="py-24 bg-black text-white overflow-hidden relative">
+        <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-600 via-black to-blue-600"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left: Text & Interactive List -->
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2 lang-es">Cobertura Operativa</h2>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2 lang-en lang-hidden">Operational Coverage</h2>
+                    <p class="text-red-500 font-bold uppercase tracking-widest text-sm mb-8">Logística Multi-Estatal</p>
+                    
+                    <p class="text-gray-400 mb-8 lang-es">
+                        Nuestra infraestructura permite movilizar cuadrillas y equipos a través del Midwest y Florida con eficiencia militar.
+                    </p>
+                    <p class="text-gray-400 mb-8 lang-en lang-hidden">
+                        Our infrastructure allows us to mobilize crews and equipment across the Midwest and Florida with military efficiency.
+                    </p>
+
+                    <!-- State Selector -->
+                    <div class="space-y-3">
+                        <!-- OH -->
+                        <div class="state-btn active bg-zinc-900 hover:bg-zinc-800 p-4 rounded cursor-pointer group" onclick="selectState('oh')">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-lg">Ohio (Headquarters)</h4>
+                                <i class="fas fa-chevron-right text-gray-600 group-hover:text-blue-500"></i>
+                            </div>
+                            <p class="text-sm text-gray-400 mt-2 hidden state-detail" id="detail-oh">
+                                Base central en Cincinnati. Capacidad completa para Multifamily (+300 units) y Comercial Pesado.
+                            </p>
+                        </div>
+                        <!-- KY -->
+                        <div class="state-btn bg-zinc-900 hover:bg-zinc-800 p-4 rounded cursor-pointer border-l-4 border-transparent hover:border-blue-600 transition group" onclick="selectState('ky')">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-lg text-gray-300">Kentucky</h4>
+                                <i class="fas fa-chevron-right text-gray-600 group-hover:text-blue-500"></i>
+                            </div>
+                            <p class="text-sm text-gray-400 mt-2 hidden state-detail" id="detail-ky">
+                                Operación en Louisville/Lexington. Especialidad en Residencial de Lujo y Comercial Ligero.
+                            </p>
+                        </div>
+                        <!-- FL -->
+                        <div class="state-btn bg-zinc-900 hover:bg-zinc-800 p-4 rounded cursor-pointer border-l-4 border-transparent hover:border-red-600 transition group" onclick="selectState('fl')">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-lg text-gray-300">Florida (Legal HQ)</h4>
+                                <i class="fas fa-chevron-right text-gray-600 group-hover:text-blue-500"></i>
+                            </div>
+                            <p class="text-sm text-gray-400 mt-2 hidden state-detail" id="detail-fl">
+                                Sede Corporativa. Proyectos especializados en control de humedad y climatización tropical.
+                            </p>
+                        </div>
+                        <!-- IN & TN -->
+                        <div class="state-btn bg-zinc-900 hover:bg-zinc-800 p-4 rounded cursor-pointer border-l-4 border-transparent hover:border-blue-600 transition group" onclick="selectState('intn')">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-lg text-gray-300">Indiana & Tennessee</h4>
+                                <i class="fas fa-chevron-right text-gray-600 group-hover:text-blue-500"></i>
+                            </div>
+                            <p class="text-sm text-gray-400 mt-2 hidden state-detail" id="detail-intn">
+                                Cobertura logística para expansiones comerciales y contratos especiales.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Map Placeholder -->
+                <div class="relative h-full min-h-[400px] bg-zinc-900 rounded border border-zinc-800 p-8 flex flex-col items-center justify-center text-center">
+                    <!-- Background map image style -->
+                    <div class="absolute inset-0 opacity-20 bg-[url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Map_of_USA_with_state_names_2.svg/1200px-Map_of_USA_with_state_names_2.svg.png')] bg-contain bg-no-repeat bg-center grayscale"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="w-20 h-20 bg-black rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-blue-600 shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                            <i class="fas fa-map-marked-alt text-3xl text-white"></i>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white mb-2 lang-es">Mapa Interactivo</h3>
+                        <h3 class="text-2xl font-bold text-white mb-2 lang-en lang-hidden">Interactive Map</h3>
+                        
+                        <p class="text-gray-500 max-w-xs mx-auto text-sm mb-6 lang-es">
+                            Área designada para insertar mapa SVG interactivo. Los estados activos se iluminarán en Rojo (Calor) y Azul (Frío).
+                        </p>
+                        <p class="text-gray-500 max-w-xs mx-auto text-sm mb-6 lang-en lang-hidden">
+                            Designated area for interactive SVG map. Active states will highlight in Red (Heat) and Blue (Cool).
+                        </p>
+                    </div>
+                    
+                    <!-- Puntos de ubicación simulados -->
+                    <div class="absolute top-1/3 right-1/3 w-3 h-3 bg-red-600 rounded-full animate-ping"></div>
+                    <div class="absolute bottom-1/4 right-1/4 w-3 h-3 bg-blue-600 rounded-full animate-ping delay-700"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Massive Gallery Section -->
+    <section id="projects" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-red-600 font-bold tracking-widest uppercase text-sm">Portafolio</span>
+                <h2 class="text-4xl font-black text-black mt-2 mb-4 lang-es">Galería de Ejecución</h2>
+                <h2 class="text-4xl font-black text-black mt-2 mb-4 lang-en lang-hidden">Execution Gallery</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto">
+                    Muestra técnica de proyectos residenciales, multifamiliares y comerciales.
+                </p>
+            </div>
+
+            <!-- Grid of 20 Slots (Placeholders) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                
+                <!-- Item 1 -->
+                <div class="project-card group cursor-pointer">
+                    <i class="fas fa-building"></i>
+                    <div class="project-overlay">
+                        <p class="text-white font-bold text-sm">Multifamily OH</p>
+                        <p class="text-blue-400 text-xs">300 Units</p>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="project-card group cursor-pointer">
+                    <i class="fas fa-fan"></i>
+                    <div class="project-overlay">
+                        <p class="text-white font-bold text-sm">Rooftop Unit</p>
+                        <p class="text-blue-400 text-xs">Commercial Install</p>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="project-card group cursor-pointer">
+                    <i class="fas fa-tools"></i>
+                    <div class="project-overlay">
+                        <p class="text-white font-bold text-sm">Rough-in</p>
+                        <p class="text-blue-400 text-xs">Ductwork</p>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="project-card group cursor-pointer">
+                    <i class="fas fa-home"></i>
+                    <div class="project-overlay">
+                        <p class="text-white font-bold text-sm">Luxury Home</p>
+                        <p class="text-blue-400 text-xs">Kentucky</p>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="project-card group cursor-pointer">
+                    <i class="fas fa-temperature-low"></i>
+                    <div class="project-overlay">
+                        <p class="text-white font-bold text-sm">Chiller System</p>
+                        <p class="text-blue-400 text-xs">Maintenance</p>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="project-card group cursor-pointer"><i class="fas fa-wind"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-hard-hat"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-clipboard-check"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-ruler-combined"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-pencil-ruler"></i></div>
+
+                <!-- Row 3 -->
+                <div class="project-card group cursor-pointer"><i class="fas fa-truck-pickup"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-warehouse"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-city"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-industry"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-users-cog"></i></div>
+
+                <!-- Row 4 -->
+                <div class="project-card group cursor-pointer"><i class="fas fa-wrench"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-snowflake"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-fire"></i></div>
+                <div class="project-card group cursor-pointer"><i class="fas fa-project-diagram"></i></div>
+                
+                <!-- Item 20 (Last one) -->
+                <div class="project-card group cursor-pointer bg-black border-none flex flex-col">
+                    <h4 class="text-white font-bold text-xl mb-2">20+</h4>
+                    <p class="text-blue-400 text-xs text-center px-2">Ver más en Instagram</p>
+                    <i class="fab fa-instagram mt-2 text-white hover:text-red-500"></i>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-sm text-slate-400 italic">
+                    * Nota: Imágenes representativas (placeholders). Las fotos reales del proyecto se cargarán aquí.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-black text-white pt-20 pb-10 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                
+                <!-- Brand -->
+                <div class="col-span-1 lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <!-- Mini Logo Footer -->
+                        <div class="font-montserrat font-black text-2xl tracking-tighter select-none bg-white px-2 rounded-sm">
+                             <span class="text-black">O</span><span class="text-black">P</span><span class="text-black">T</span>
+                        </div>
+                        <div>
+                            <span class="font-montserrat text-xl font-bold tracking-tight text-red-600">OPERTECH</span>
+                            <span class="text-blue-600 font-bold text-sm ml-1">LLC</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6 max-w-md lang-es">
+                        Empresa líder en soluciones HVAC con un fundamento ético inquebrantable. Servimos a contratistas generales y desarrolladores con excelencia técnica y cumplimiento normativo.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-6 max-w-md lang-en lang-hidden">
+                        Leading HVAC solutions company with an unwavering ethical foundation. We serve general contractors and developers with technical excellence and regulatory compliance.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-blue-600 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-10 h-10 rounded bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-red-600 hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-l-4 border-red-600 pl-3 lang-es">Contacto Operativo</h4>
+                    <h4 class="font-bold text-lg mb-6 border-l-4 border-red-600 pl-3 lang-en lang-hidden">Operational Contact</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-blue-600 mt-1"></i>
+                            <span>2345 Ashland Ave #236<br>Cincinnati, OH 45206</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-phone text-blue-600 mt-1"></i>
+                            <span>+1 (786) 874-3560</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-envelope text-blue-600 mt-1"></i>
+                            <span>info@opertechhvac.com<br>gregorio@opertechhvac.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Leadership -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 border-l-4 border-blue-600 pl-3 lang-es">Liderazgo</h4>
+                    <h4 class="font-bold text-lg mb-6 border-l-4 border-blue-600 pl-3 lang-en lang-hidden">Leadership</h4>
+                    <div class="text-gray-400">
+                        <p class="font-bold text-white">Ing. Gregorio Alvarado</p>
+                        <p class="text-xs uppercase tracking-wider text-red-500 mb-4">Founder & CEO</p>
+                        <blockquote class="text-xs italic border-l border-zinc-700 pl-3 text-gray-500">
+                            "Serving with excellence, integrity, and purpose — under the supreme authority of God Almighty."
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-zinc-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2024 OPERTECH LLC. All Rights Reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <span class="hover:text-white cursor-pointer">Privacy Policy</span>
+                    <span class="hover:text-white cursor-pointer">Terms of Service</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // Cambio de Idioma
+        function switchLanguage(lang) {
+            const esElements = document.querySelectorAll('.lang-es');
+            const enElements = document.querySelectorAll('.lang-en');
+
+            if (lang === 'en') {
+                esElements.forEach(el => el.classList.add('lang-hidden'));
+                enElements.forEach(el => el.classList.remove('lang-hidden'));
+            } else {
+                enElements.forEach(el => el.classList.add('lang-hidden'));
+                esElements.forEach(el => el.classList.remove('lang-hidden'));
+            }
+        }
+
+        // Menú Móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Lógica del Mapa (Selector de Estados)
+        function selectState(stateId) {
+            // Resetear botones
+            document.querySelectorAll('.state-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-black');
+                btn.classList.add('bg-zinc-900');
+                btn.querySelector('h4').classList.remove('text-white');
+                btn.querySelector('h4').classList.add('text-gray-300');
+                
+                // Ocultar detalles
+                const detail = btn.querySelector('.state-detail');
+                if(detail) detail.classList.add('hidden');
+            });
+
+            // Activar seleccionado
+            const activeBtn = document.querySelector(`.state-btn[onclick="selectState('${stateId}')"]`);
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-zinc-900');
+                activeBtn.classList.add('active'); // Aplica estilos CSS definidos arriba
+                activeBtn.querySelector('h4').classList.remove('text-gray-300');
+                
+                // Mostrar detalles con animación simple
+                const detail = document.getElementById(`detail-${stateId}`);
+                if(detail) {
+                    detail.classList.remove('hidden');
+                    detail.classList.add('animate-fade-in');
+                }
+            }
+        }
+        
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            selectState('oh');
+        });
+    </script>
+</body>
+</html>

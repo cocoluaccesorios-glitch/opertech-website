@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPERTECH LLC - División HVAC</title>
+    <meta name="description" content="Excelencia técnica con propósito eterno. Servicios HVAC especializados en USA.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Elegant headers) & Inter (Clean body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',   /* Slate 900 - Navy profundo */
+                            primary: '#1e293b', /* Slate 800 */
+                            gold: '#c29b40',    /* Dorado sobrio para acentos */
+                            light: '#f8fafc'    /* Slate 50 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .lang-hidden {
+            display: none;
+        }
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Placeholder styles */
+        .img-placeholder {
+            background-color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            border: 2px dashed #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        .img-placeholder:hover {
+            border-color: #c29b40;
+            background-color: #f1f5f9;
+        }
+        .hero-overlay {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.7));
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 bg-brand-light antialiased">
+
+    <!-- Navigation -->
+    <nav class="bg-brand-dark text-white fixed w-full z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-serif text-2xl font-bold tracking-wider border-l-4 border-brand-gold pl-3">
+                        OPERTECH <span class="text-brand-gold text-base block font-sans font-normal tracking-widest">LLC - HVAC DIVISION</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="hover:text-brand-gold transition duration-300 text-sm uppercase tracking-wide lang-es">Inicio</a>
+                    <a href="#home" class="hover:text-brand-gold transition duration-300 text-sm uppercase tracking-wide lang-en lang-hidden">Home</a>
+
+                    <a href="#about" class="hover:text-brand-gold transition duration-300 text-sm uppercase tracking-wide lang-es">Nosotros</a>
+                    <a href="#about" class="hover:text-brand-gold transition duration-300 text-sm uppercase tracking-wide lang-en lang-hidden">About Us</a>
+
+                    <a href="#services" class="hover:text-brand-gold transition duration-300 text-sm uppercase tracking-wide lang-es">Servicios</a>
+                    <a href="#services" class="hover:text-brand-gold transition duration-300 text-sm uppercase tracking-wide lang-en lang-hidden">Services</a>
+
+                    <a href="#contact" class="bg-brand-gold text-brand-dark px-4 py-2 rounded hover:bg-white transition duration-300 font-semibold lang-es">Contáctanos</a>
+                    <a href="#contact" class="bg-brand-gold text-brand-dark px-4 py-2 rounded hover:bg-white transition duration-300 font-semibold lang-en lang-hidden">Contact Us</a>
+                    
+                    <!-- Language Switcher -->
+                    <div class="flex items-center border-l border-slate-600 pl-4 ml-4 space-x-3">
+                        <button onclick="switchLanguage('es')" class="opacity-100 hover:opacity-80 transition" title="Español">
+                            <span class="text-2xl">🇪🇸</span>
+                        </button>
+                        <button onclick="switchLanguage('en')" class="opacity-100 hover:opacity-80 transition" title="English">
+                            <span class="text-2xl">🇺🇸</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                     <div class="flex mr-4 space-x-2">
+                        <button onclick="switchLanguage('es')">🇪🇸</button>
+                        <button onclick="switchLanguage('en')">🇺🇸</button>
+                    </div>
+                    <button onclick="toggleMobileMenu()" class="text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-primary pb-4">
+            <a href="#home" class="block py-2 px-4 text-sm hover:bg-brand-dark lang-es">Inicio</a>
+            <a href="#home" class="block py-2 px-4 text-sm hover:bg-brand-dark lang-en lang-hidden">Home</a>
+            
+            <a href="#about" class="block py-2 px-4 text-sm hover:bg-brand-dark lang-es">Nosotros</a>
+            <a href="#about" class="block py-2 px-4 text-sm hover:bg-brand-dark lang-en lang-hidden">About Us</a>
+            
+            <a href="#services" class="block py-2 px-4 text-sm hover:bg-brand-dark lang-es">Servicios</a>
+            <a href="#services" class="block py-2 px-4 text-sm hover:bg-brand-dark lang-en lang-hidden">Services</a>
+            
+            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-brand-dark text-brand-gold lang-es">Contacto</a>
+            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-brand-dark text-brand-gold lang-en lang-hidden">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center justify-center">
+        <!-- Background Image Placeholder -->
+        <div class="absolute inset-0 w-full h-full bg-slate-800 z-0 overflow-hidden">
+            <!-- Simulated Image -->
+            <div class="w-full h-full object-cover opacity-40 flex items-center justify-center bg-gray-700 text-gray-400">
+                <div class="text-center p-4">
+                    <i class="fas fa-image text-6xl mb-4"></i>
+                    <p class="uppercase tracking-widest text-sm font-bold">Imagen de Portada: Proyecto Real HVAC</p>
+                    <p class="text-xs mt-2 opacity-75">Foto de alta resolución de un proyecto ejecutado por el equipo técnico</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute inset-0 hero-overlay z-10"></div>
+
+        <div class="relative z-20 text-center text-white px-4 max-w-4xl mx-auto">
+            <p class="text-brand-gold uppercase tracking-[0.3em] text-sm mb-4 animate-fade-in-up">Opertech LLC</p>
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight lang-es">
+                Excelencia técnica con <br><span class="text-brand-gold italic">propósito eterno</span>
+            </h1>
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight lang-en lang-hidden">
+                Technical Excellence with <br><span class="text-brand-gold italic">Eternal Purpose</span>
+            </h1>
+
+            <div class="w-24 h-1 bg-brand-gold mx-auto mb-8"></div>
+
+            <p class="text-lg md:text-xl font-light italic opacity-90 mb-10 lang-es">
+                “Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres.” <br>– Colosenses 3:23
+            </p>
+            <p class="text-lg md:text-xl font-light italic opacity-90 mb-10 lang-en lang-hidden">
+                "And whatever you do, do it heartily, as to the Lord and not to men." <br>– Colossians 3:23
+            </p>
+
+            <a href="#about" class="inline-block border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark py-3 px-8 transition duration-300 uppercase tracking-widest text-sm font-bold lang-es">Conócenos</a>
+            <a href="#about" class="inline-block border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-dark py-3 px-8 transition duration-300 uppercase tracking-widest text-sm font-bold lang-en lang-hidden">Know Us</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Content -->
+                <div>
+                    <h2 class="font-serif text-3xl md:text-4xl text-brand-dark mb-6 lang-es">Quiénes Somos</h2>
+                    <h2 class="font-serif text-3xl md:text-4xl text-brand-dark mb-6 lang-en lang-hidden">Who We Are</h2>
+                    
+                    <div class="w-16 h-1 bg-brand-gold mb-8"></div>
+                    
+                    <div class="text-slate-600 space-y-6 leading-relaxed text-justify">
+                        <p class="lang-es">
+                            <strong>OPERTECH LLC – División HVAC</strong> es una compañía estadounidense con sede legal inicial en el estado de Florida y operación activa y comprobada en <strong>Ohio, Kentucky, Indiana y Tennessee</strong>.
+                        </p>
+                        <p class="lang-en lang-hidden">
+                            <strong>OPERTECH LLC – HVAC Division</strong> is a U.S. company with initial legal headquarters in the state of Florida and active, proven operations in <strong>Ohio, Kentucky, Indiana, and Tennessee</strong>.
+                        </p>
+
+                        <p class="lang-es">
+                            Contamos con un equipo interno y robusto de más de <strong>12 técnicos especializados</strong> en instalación HVAC (rough, finish, commissioning y troubleshooting), junto con subcontratistas asociados bajo nuestra supervisión directa.
+                        </p>
+                        <p class="lang-en lang-hidden">
+                            We have a robust in-house team of over <strong>12 specialized technicians</strong> in HVAC installation (rough, finish, commissioning, and troubleshooting), along with associated subcontractors working under our direct supervision.
+                        </p>
+
+                        <div class="bg-brand-light p-6 border-l-4 border-brand-gold italic text-brand-primary">
+                            <p class="lang-es">"Nuestra empresa fue fundada sobre valores eternos inspirados en la Palabra de Dios, practicando integridad, excelencia, servicio y orden."</p>
+                            <p class="lang-en lang-hidden">"Our company was founded on eternal values inspired by the Word of God, practicing integrity, excellence, service, and order."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operational Map Visual -->
+                <div class="relative">
+                    <!-- Placeholder for Map -->
+                    <div class="img-placeholder aspect-video rounded-lg shadow-xl bg-slate-100">
+                        <i class="fas fa-map-marked-alt text-5xl mb-4 text-brand-dark"></i>
+                        <h3 class="font-serif text-xl text-brand-dark mb-2">MAPA OPERATIVO / OPERATIONAL MAP</h3>
+                        <p class="text-sm max-w-xs mx-auto">
+                            Imagen del mapa de EE.UU. (Fondo oscuro o neutro).<br>
+                            <strong>Estados Resaltados en Dorado/Azul:</strong><br>
+                            Florida, Ohio, Kentucky, Indiana, Tennessee.
+                        </p>
+                    </div>
+                    <!-- Values overlay -->
+                    <div class="absolute -bottom-6 -right-6 bg-brand-dark p-6 text-white shadow-lg hidden md:block max-w-xs">
+                        <p class="italic font-serif text-sm text-center lang-es">
+                            “Y si no sois fieles en lo ajeno, ¿quién os dará lo que es vuestro?” <br>– Lucas 16:12
+                        </p>
+                        <p class="italic font-serif text-sm text-center lang-en lang-hidden">
+                            "And if you have not been faithful in what is another man’s, who will give you what is your own?" <br>– Luke 16:12
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl text-brand-dark mb-4 lang-es">Qué Hacemos</h2>
+                <h2 class="font-serif text-3xl md:text-4xl text-brand-dark mb-4 lang-en lang-hidden">What We Do</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto lang-es">Especialistas en ejecución HVAC de principio a fin.</p>
+                <p class="text-slate-600 max-w-2xl mx-auto lang-en lang-hidden">Specialists in end-to-end HVAC execution.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-brand-gold group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6 text-brand-gold group-hover:bg-brand-dark transition">
+                        <i class="fas fa-hammer text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark">Rough-in & Finish HVAC</h3>
+                    <p class="text-sm text-slate-600 lang-es">Instalación y conexión de equipos: split systems, RTU, heat pumps, ductless.</p>
+                    <p class="text-sm text-slate-600 lang-en lang-hidden">Equipment installation and connection: split systems, RTUs, heat pumps, ductless.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-brand-gold group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6 text-brand-gold group-hover:bg-brand-dark transition">
+                        <i class="fas fa-check-circle text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-es">Start-up & Troubleshooting</h3>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-en lang-hidden">Start-up & Troubleshooting</h3>
+                    <p class="text-sm text-slate-600 lang-es">Puesta en marcha rigurosa, verificación técnica y resolución de fallas avanzadas.</p>
+                    <p class="text-sm text-slate-600 lang-en lang-hidden">Rigorous commissioning, technical verification, and advanced troubleshooting.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-brand-gold group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6 text-brand-gold group-hover:bg-brand-dark transition">
+                        <i class="fas fa-file-contract text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-es">Documentación Técnica</h3>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-en lang-hidden">Technical Documentation</h3>
+                    <p class="text-sm text-slate-600 lang-es">Submittals, AutoCAD, planos as-built y reportes técnicos detallados.</p>
+                    <p class="text-sm text-slate-600 lang-en lang-hidden">Submittals, AutoCAD, as-built drawings, and detailed technical reports.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-brand-gold group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6 text-brand-gold group-hover:bg-brand-dark transition">
+                        <i class="fas fa-book text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-es">Código y Normativa</h3>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-en lang-hidden">Code & Compliance</h3>
+                    <p class="text-sm text-slate-600 lang-es">Aplicación rigurosa conforme al IMC, IRC, IECC y normativas locales.</p>
+                    <p class="text-sm text-slate-600 lang-en lang-hidden">Rigorous application compliant with IMC, IRC, IECC, and local regulations.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-brand-gold group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6 text-brand-gold group-hover:bg-brand-dark transition">
+                        <i class="fas fa-drafting-compass text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-es">Ingeniería Aplicada</h3>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-en lang-hidden">Applied Engineering</h3>
+                    <p class="text-sm text-slate-600 lang-es">Evaluación técnica, rediseño de planos, propuestas de mejora y RFIs.</p>
+                    <p class="text-sm text-slate-600 lang-en lang-hidden">Technical evaluation, plan redesign, improvement proposals, and RFIs.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-brand-gold group">
+                    <div class="w-12 h-12 bg-brand-light rounded-full flex items-center justify-center mb-6 text-brand-gold group-hover:bg-brand-dark transition">
+                        <i class="fas fa-hard-hat text-xl"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-es">Supervisión Directa</h3>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-brand-dark lang-en lang-hidden">Direct Supervision</h3>
+                    <p class="text-sm text-slate-600 lang-es">Ejecución con orden y seguridad, sin improvisaciones.</p>
+                    <p class="text-sm text-slate-600 lang-en lang-hidden">Execution with order and safety, avoiding improvisation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trajectory Stats -->
+    <section class="bg-brand-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-slate-700">
+                <div class="p-4">
+                    <span class="block text-4xl md:text-5xl font-serif text-brand-gold mb-2 font-bold">25k+</span>
+                    <span class="uppercase tracking-widest text-xs md:text-sm lang-es">Unidades HVAC Ejecutadas</span>
+                    <span class="uppercase tracking-widest text-xs md:text-sm lang-en lang-hidden">HVAC Units Executed</span>
+                </div>
+                <div class="p-4">
+                    <span class="block text-4xl md:text-5xl font-serif text-brand-gold mb-2 font-bold">100+</span>
+                    <span class="uppercase tracking-widest text-xs md:text-sm lang-es">Años de Experiencia Combinada</span>
+                    <span class="uppercase tracking-widest text-xs md:text-sm lang-en lang-hidden">Years of Combined Experience</span>
+                </div>
+                <div class="p-4">
+                    <span class="block text-4xl md:text-5xl font-serif text-brand-gold mb-2 font-bold">300+</span>
+                    <span class="uppercase tracking-widest text-xs md:text-sm lang-es">Unidades en Proyectos Multifamiliares</span>
+                    <span class="uppercase tracking-widest text-xs md:text-sm lang-en lang-hidden">Units in Multifamily Projects</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients & Distinction -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Clients Part -->
+            <div class="mb-20 text-center">
+                <h2 class="font-serif text-3xl text-brand-dark mb-10 lang-es">Alianzas y Clientes</h2>
+                <h2 class="font-serif text-3xl text-brand-dark mb-10 lang-en lang-hidden">Partnerships & Clients</h2>
+                
+                <div class="img-placeholder w-full h-48 rounded bg-slate-50 mb-6">
+                    <i class="fas fa-handshake text-4xl mb-2"></i>
+                    <p>Espacio para Logotipos de Clientes (Escala de Grises)</p>
+                    <p class="text-xs text-slate-500">Sunderland Mechanical, CAIR, Ruscilli, The Marian Group, Arlington, Denton Floyd</p>
+                </div>
+                <p class="text-slate-500 italic text-sm lang-es">Nuestra relación se construye sobre resultados reales, cumplimiento y ética profesional.</p>
+                <p class="text-slate-500 italic text-sm lang-en lang-hidden">Our relationships are built on real results, compliance, and professional ethics.</p>
+            </div>
+
+            <!-- Distinction Part -->
+            <div class="bg-brand-light rounded-2xl p-8 md:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="font-serif text-2xl text-brand-dark mb-6 lang-es">Lo que Nos Distingue</h3>
+                        <h3 class="font-serif text-2xl text-brand-dark mb-6 lang-en lang-hidden">What Sets Us Apart</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-brand-gold mt-1 mr-3"></i>
+                                <span class="lang-es text-slate-700">No solo instalamos; también diseñamos soluciones.</span>
+                                <span class="lang-en text-slate-700 lang-hidden">We don't just install; we design solutions.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-brand-gold mt-1 mr-3"></i>
+                                <span class="lang-es text-slate-700">Detectamos errores en planos y proponemos rediseños técnicos.</span>
+                                <span class="lang-en text-slate-700 lang-hidden">We detect errors in plans and propose technical redesigns.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-brand-gold mt-1 mr-3"></i>
+                                <span class="lang-es text-slate-700">Mantenemos un enfoque de resolución técnica temprana.</span>
+                                <span class="lang-en text-slate-700 lang-hidden">We maintain an early technical resolution approach.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-brand-gold mt-1 mr-3"></i>
+                                <span class="lang-es text-slate-700">Servimos con excelencia, como forma de honrar a Dios.</span>
+                                <span class="lang-en text-slate-700 lang-hidden">We serve with excellence, as a way to honor God.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="bg-white p-8 shadow-lg border-l-4 border-brand-dark">
+                            <p class="font-serif text-xl text-brand-dark italic text-center lang-es">
+                                “Nuestra diferencia no es solo técnica, es espiritual: administramos lo que Dios nos ha confiado.”
+                            </p>
+                            <p class="font-serif text-xl text-brand-dark italic text-center lang-en lang-hidden">
+                                "Our difference is not just technical, it is spiritual: we manage what God has entrusted to us."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purpose Section (Parallax-like) -->
+    <section class="relative py-24 bg-brand-dark text-white text-center px-4">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <div class="mb-6">
+                <i class="fas fa-cross text-brand-gold text-4xl"></i>
+            </div>
+            <h2 class="font-serif text-3xl md:text-4xl mb-8 lang-es">Propósito Empresarial</h2>
+            <h2 class="font-serif text-3xl md:text-4xl mb-8 lang-en lang-hidden">Corporate Purpose</h2>
+            <p class="text-lg md:text-xl leading-relaxed font-light italic lang-es">
+                “OPERTECH LLC HVAC reconoce a Dios Altísimo como Dueño Supremo de esta empresa. Todo lo que hacemos es para Su gloria. Trabajamos con responsabilidad, sabiendo que cada cliente, cada proyecto y cada trabajador son parte de nuestra mayordomía.”
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed font-light italic lang-en lang-hidden">
+                "OPERTECH LLC HVAC recognizes God Almighty as the Supreme Owner of this company. Everything we do is for His glory. We work with responsibility, knowing that every client, every project, and every worker is part of our stewardship."
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl text-brand-dark mb-4 lang-es">Contáctanos</h2>
+                <h2 class="font-serif text-3xl text-brand-dark mb-4 lang-en lang-hidden">Contact Us</h2>
+                <div class="w-16 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <!-- Info Cards -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 shadow-md border-l-4 border-brand-gold">
+                        <h4 class="font-bold text-brand-dark uppercase tracking-wide text-sm mb-2 lang-es">Oficina Operativa</h4>
+                        <h4 class="font-bold text-brand-dark uppercase tracking-wide text-sm mb-2 lang-en lang-hidden">Operational Office</h4>
+                        <p class="text-slate-600">2345 Ashland Ave #236<br>Cincinnati, OH 45206</p>
+                    </div>
+
+                    <div class="bg-white p-6 shadow-md border-l-4 border-brand-dark">
+                        <h4 class="font-bold text-brand-dark uppercase tracking-wide text-sm mb-2 lang-es">Información de Contacto</h4>
+                        <h4 class="font-bold text-brand-dark uppercase tracking-wide text-sm mb-2 lang-en lang-hidden">Contact Info</h4>
+                        <p class="text-slate-600 mb-2"><i class="fas fa-phone mr-2 text-brand-gold"></i> +1 (786) 874-3560</p>
+                        <p class="text-slate-600 mb-2"><i class="fas fa-envelope mr-2 text-brand-gold"></i> info@opertechhvac.com</p>
+                        <p class="text-slate-600"><i class="fas fa-envelope mr-2 text-brand-gold"></i> gregorio@opertechhvac.com</p>
+                    </div>
+
+                    <div class="mt-8">
+                         <p class="font-serif text-lg font-bold text-brand-dark">Ing. Gregorio Alvarado</p>
+                         <p class="text-xs text-brand-gold uppercase tracking-widest font-bold mb-2">Founder & Chief Executive Officer</p>
+                         <p class="text-sm text-slate-500 italic">"Serving with excellence, integrity, and purpose — under the supreme authority of God Almighty."</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form Mockup -->
+                <form class="bg-white p-8 shadow-lg rounded-lg" onsubmit="event.preventDefault(); alert('Gracias por su mensaje / Thank you for your message.');">
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2 lang-es">Nombre</label>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2 lang-en lang-hidden">Name</label>
+                        <input type="text" class="w-full border border-slate-300 p-3 rounded focus:outline-none focus:border-brand-gold" placeholder="Full Name">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Email</label>
+                        <input type="email" class="w-full border border-slate-300 p-3 rounded focus:outline-none focus:border-brand-gold" placeholder="name@company.com">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2 lang-es">Mensaje</label>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2 lang-en lang-hidden">Message</label>
+                        <textarea class="w-full border border-slate-300 p-3 rounded focus:outline-none focus:border-brand-gold h-32"></textarea>
+                    </div>
+                    <button class="w-full bg-brand-dark text-white font-bold py-3 hover:bg-brand-gold transition duration-300 lang-es">ENVIAR MENSAJE</button>
+                    <button class="w-full bg-brand-dark text-white font-bold py-3 hover:bg-brand-gold transition duration-300 lang-en lang-hidden">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <p>&copy; 2024 OPERTECH LLC HVAC. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-4 text-sm">
+                <span class="lang-es">Sede Legal: FL, OH, KY</span>
+                <span class="lang-en lang-hidden">Legal HQ: FL, OH, KY</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic for Language and Mobile Menu -->
+    <script>
+        function switchLanguage(lang) {
+            const esElements = document.querySelectorAll('.lang-es');
+            const enElements = document.querySelectorAll('.lang-en');
+
+            if (lang === 'en') {
+                esElements.forEach(el => el.classList.add('lang-hidden'));
+                enElements.forEach(el => el.classList.remove('lang-hidden'));
+            } else {
+                enElements.forEach(el => el.classList.add('lang-hidden'));
+                esElements.forEach(el => el.classList.remove('lang-hidden'));
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
